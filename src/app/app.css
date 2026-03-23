@@ -1,0 +1,62 @@
+/* App Root Styles — Global layout and navigation */
+
+/* ── Navigation Bar ────────────────────────────── */
+.navbar {
+  background: #1a1a2e;
+  color: white;
+  padding: 0 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+}
+
+.nav-brand {
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+/* Active link styling — applied by RouterLinkActive */
+.nav-links a.active {
+  background: rgba(52, 152, 219, 0.25);
+  color: #74b9ff;
+}
+
+/* ── Main Content Area ─────────────────────────── */
+.main-content {
+  min-height: calc(100vh - 56px);
+  background: #f8f9fa;
+  padding: 20px 0;
+}

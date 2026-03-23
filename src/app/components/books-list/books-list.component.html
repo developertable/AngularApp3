@@ -1,0 +1,88 @@
+<!--
+  Books List Template
+  
+  KEY ANGULAR CONCEPTS USED HERE:
+  
+  1. @if / @for — Angular's new control flow syntax (replaced *ngIf/*ngFor)
+     @if (condition) { ... } @else { ... }
+     @for (item of items; track item.id) { ... }
+  
+  2. store.books() — Reading a signal. The () calls the signal to get its value.
+     Angular tracks this call and re-renders the template when the value changes.
+  
+  3. [routerLink] — Property binding that creates a clickable navigation link.
+     [routerLink]="['/books', book.id]" generates a URL like /books/3
+  
+  4. (click) — Event binding that calls a method when the element is clicked.
+-->
+
+<div class="books-container">
+  
+  <!-- Page header with favorite count -->
+  <div class="page-header">
+    <h1>Book Browser</h1>
+    <div class="header-actions">
+      <span class="favorite-badge">
+        &#9733; {{ store.favoriteCount() }} favorites
+      </span>
+      <a routerLink="/books/new" class="btn btn-primary">+ Add Book</a>
+    </div>
+  </div>
+
+  <!-- LOADING STATE — shown while HTTP request is in progress -->
+  @if (store.loading()) {
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Loading books...</p>
+    </div>
+  }
+
+  <!-- ERROR STATE — shown if the HTTP request failed -->
+  @if (store.error()) {
+    <div class="error-message">
+      <p>{{ store.error() }}</p>
+    </div>
+  }
+
+  <!-- BOOKS LIST — shown when data is loaded and no error -->
+  @if (!store.loading() && !store.error()) {
+    
+    <!-- Empty state — no books in the database -->
+    @if (store.books().length === 0) {
+      <div class="empty-state">
+        <p>No books found. Add your first book!</p>
+        <a routerLink="/books/new" class="btn btn-primary">+ Add Book</a>
+      </div>
+    }
+
+    <!-- Book cards grid -->
+    <div class="books-grid">
+      <!--
+        @for loop with track — Angular uses 'track book.id' to efficiently
+        update the DOM. Instead of re-rendering the entire list when one
+        book changes, it only updates the specific card that changed.
+      -->
+      @for (book of store.books(); track book.id) {
+        <div class="book-card">
+          <!-- Clickable area that navigates to book detail -->
+          <a [routerLink]="['/books', book.id]" class="book-link">
+            <div class="book-genre">{{ book.genre }}</div>
+            <h2 class="book-title">{{ book.title }}</h2>
+            <p class="book-author">by {{ book.author }}</p>
+            <p class="book-description">{{ book.description }}</p>
+            <p class="book-year">Published: {{ book.year }}</p>
+          </a>
+          
+          <!-- Favorite toggle button -->
+          <button 
+            class="favorite-btn"
+            [class.is-favorite]="book.isFavorite"
+            (click)="onToggleFavorite($event, book.id)"
+            [attr.aria-label]="book.isFavorite ? 'Remove from favorites' : 'Add to favorites'">
+            {{ book.isFavorite ? '&#9733;' : '&#9734;' }}
+          </button>
+        </div>
+      }
+    </div>
+  }
+</div>

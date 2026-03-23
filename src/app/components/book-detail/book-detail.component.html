@@ -1,0 +1,86 @@
+<!--
+  Book Detail Template
+  
+  This component demonstrates:
+  1. Reading data from a signal: book()
+  2. Conditional rendering: @if (book())
+  3. routerLink for "Back" navigation
+  4. Event binding (click) for delete and favorite actions
+  5. Programmatic navigation via Router.navigate() (in the TS file)
+-->
+
+<div class="detail-container">
+  
+  <!-- Back navigation link -->
+  <a routerLink="/books" class="back-link">&larr; Back to all books</a>
+
+  <!-- LOADING STATE -->
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Loading book details...</p>
+    </div>
+  }
+
+  <!-- ERROR STATE -->
+  @if (error()) {
+    <div class="error-message">
+      <p>{{ error() }}</p>
+      <a routerLink="/books" class="btn btn-secondary">Return to book list</a>
+    </div>
+  }
+
+  <!-- BOOK DETAILS — only shown when book data is loaded -->
+  @if (book(); as bookData) {
+    <article class="book-detail-card">
+      
+      <!-- Header row: genre badge + favorite button -->
+      <div class="detail-header">
+        <span class="genre-badge">{{ bookData.genre }}</span>
+        <button 
+          class="favorite-btn"
+          [class.is-favorite]="bookData.isFavorite"
+          (click)="onToggleFavorite()">
+          {{ bookData.isFavorite ? '&#9733; Favorited' : '&#9734; Add to Favorites' }}
+        </button>
+      </div>
+
+      <!-- Book title and author -->
+      <h1 class="detail-title">{{ bookData.title }}</h1>
+      <p class="detail-author">by {{ bookData.author }}</p>
+
+      <!-- Description -->
+      <div class="detail-section">
+        <h3>Description</h3>
+        <p class="detail-description">{{ bookData.description }}</p>
+      </div>
+
+      <!-- Book metadata -->
+      <div class="detail-meta">
+        <div class="meta-item">
+          <span class="meta-label">Published</span>
+          <span class="meta-value">{{ bookData.year }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Genre</span>
+          <span class="meta-value">{{ bookData.genre }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Book ID</span>
+          <span class="meta-value">#{{ bookData.id }}</span>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="detail-actions">
+        <a [routerLink]="['/books', bookData.id, 'edit']" class="btn btn-primary">
+          Edit Book
+        </a>
+        <button class="btn btn-danger" (click)="onDelete()">
+          Delete Book
+        </button>
+      </div>
+
+    </article>
+  }
+</div>
